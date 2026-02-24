@@ -1,0 +1,53 @@
+@model FrachtProjekt.Models.Flugzeug
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>Flugzeug</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Modell" class="control-label"></label>
+                <input asp-for="Modell" class="form-control" />
+                <span asp-validation-for="Modell" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Tragkraft" class="control-label"></label>
+                <input asp-for="Tragkraft" class="form-control" />
+                <span asp-validation-for="Tragkraft" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Frachtraum_Volumen" class="control-label"></label>
+                <input asp-for="Frachtraum_Volumen" class="form-control" />
+                <span asp-validation-for="Frachtraum_Volumen" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Treibstoff_Kapazität" class="control-label"></label>
+                <input asp-for="Treibstoff_Kapazität" class="form-control" />
+                <span asp-validation-for="Treibstoff_Kapazität" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Treibstoff_Verbrauch" class="control-label"></label>
+                <input asp-for="Treibstoff_Verbrauch" class="form-control" />
+                <span asp-validation-for="Treibstoff_Verbrauch" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

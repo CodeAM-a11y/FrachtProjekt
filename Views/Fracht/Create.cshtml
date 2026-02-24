@@ -1,0 +1,50 @@
+@model FrachtProjekt.Models.Fracht
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>Fracht</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Gewicht" class="control-label"></label>
+                <input asp-for="Gewicht" class="form-control" />
+                <span asp-validation-for="Gewicht" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Volumen" class="control-label"></label>
+                <input asp-for="Volumen" class="form-control" />
+                <span asp-validation-for="Volumen" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="FlügeId" class="control-label"></label>
+                <select asp-for="FlügeId" class ="form-control" asp-items="ViewBag.FlügeId"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="KundeId" class="control-label"></label>
+                <select asp-for="KundeId" class ="form-control" asp-items="ViewBag.KundeId"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="WarenId" class="control-label"></label>
+                <select asp-for="WarenId" class ="form-control" asp-items="ViewBag.WarenId"></select>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
