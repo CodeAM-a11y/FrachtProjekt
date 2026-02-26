@@ -24,6 +24,12 @@
             <th>
                 @Html.DisplayNameFor(model => model.Flugzeug)
             </th>
+            <th>
+                1. Pilot
+            </th>
+            <th>
+                2. Pilot
+            </th>
             <th></th>
         </tr>
     </thead>
@@ -41,6 +47,14 @@
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.Flugzeug.Id)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Flugzeug.Piloten.First().Vorname)
+                @Html.DisplayFor(modelItem => item.Flugzeug.Piloten.First().Nachname)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Flugzeug.Piloten.Last().Vorname)
+                @Html.DisplayFor(modelItem => item.Flugzeug.Piloten.First().Nachname)
             </td>
             <td>
                 <a asp-action="Edit" asp-route-id="@item.ID">Edit</a> |

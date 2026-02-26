@@ -21,7 +21,7 @@ namespace FrachtProjekt.Controllers
         // GET: Flüge
         public async Task<IActionResult> Index()
         {
-            var frachtDBContext = _context.Flüge.Include(f => f.Flugzeug);
+            var frachtDBContext = _context.Flüge.Include(f => f.Flugzeug.Piloten);
             return View(await frachtDBContext.ToListAsync());
         }
 
@@ -47,7 +47,8 @@ namespace FrachtProjekt.Controllers
         // GET: Flüge/Create
         public IActionResult Create()
         {
-            ViewData["FlugzeugId"] = new SelectList(_context.Flugzeug, "Id", "Id");
+            var selectedList = _context.Flugzeug.Where(x => x.Piloten.Count > 1);
+            ViewData["FlugzeugId"] = new SelectList(selectedList, "Id", "Id");
             return View();
         }
 

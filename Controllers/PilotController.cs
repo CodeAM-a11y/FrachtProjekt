@@ -47,7 +47,10 @@ namespace FrachtProjekt.Controllers
         // GET: Pilot/Create
         public IActionResult Create()
         {
-            ViewData["FlugzeugId"] = new SelectList(_context.Flugzeug, "Id", "Id");
+            //var selectedList = _context.Flugzeug.Include(y=>y.Piloten)
+                //.Where(x => x.Piloten.Count < 2);
+            var selectedList = _context.Flugzeug.Where(x => x.Piloten.Count < 2);
+            ViewData["FlugzeugId"] = new SelectList(selectedList, "Id", "Id");
             return View();
         }
 
@@ -64,6 +67,7 @@ namespace FrachtProjekt.Controllers
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
+            
             ViewData["FlugzeugId"] = new SelectList(_context.Flugzeug, "Id", "Id", pilot.FlugzeugId);
             return View(pilot);
         }

@@ -11,6 +11,6 @@ public class Flugzeug
     //relationships
     public ICollection<Pilot> Piloten { get; } = new List<Pilot>(); //optional one to many Principal
     
-    public Flüge? Frachtflug { get; set; } //optional one to one Principal
+    public ICollection<Flüge>? Frachtflug { get; set; } //optional one to one Principal //Änderung
 
 }

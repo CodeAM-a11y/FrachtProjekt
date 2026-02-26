@@ -60,8 +60,11 @@ namespace FrachtProjekt.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,Gewicht,Volumen,FlügeId,KundeId,WarenId")] Fracht fracht)
+        public async Task<IActionResult> Create([Bind("Id,Volumen,FlügeId,WarenId")] Fracht fracht)
         {
+            fracht.Gewicht = _context.Waren.Find(fracht.WarenId).Gewicht; //Fertig
+
+            fracht.KundeId = _context.Waren.Find(fracht.WarenId).KundeId;
             if (ModelState.IsValid)
             {
                 _context.Add(fracht);

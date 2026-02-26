@@ -66,8 +66,7 @@ namespace FrachtProjekt.Migrations
 
                     b.HasKey("ID");
 
-                    b.HasIndex("FlugzeugId")
-                        .IsUnique();
+                    b.HasIndex("FlugzeugId");
 
                     b.ToTable("Flüge");
                 });
@@ -185,8 +184,8 @@ namespace FrachtProjekt.Migrations
             modelBuilder.Entity("FrachtProjekt.Models.Flüge", b =>
                 {
                     b.HasOne("FrachtProjekt.Models.Flugzeug", "Flugzeug")
-                        .WithOne("Frachtflug")
-                        .HasForeignKey("FrachtProjekt.Models.Flüge", "FlugzeugId");
+                        .WithMany("Frachtflug")
+                        .HasForeignKey("FlugzeugId");
 
                     b.Navigation("Flugzeug");
                 });

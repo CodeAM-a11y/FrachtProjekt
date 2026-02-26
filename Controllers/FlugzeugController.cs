@@ -21,7 +21,8 @@ namespace FrachtProjekt.Controllers
         // GET: Flugzeug
         public async Task<IActionResult> Index()
         {
-            return View(await _context.Flugzeug.ToListAsync());
+            var frachtDBContext = _context.Flugzeug.Include(x => x.Frachtflug);
+            return View(await frachtDBContext.ToListAsync());
         }
 
         // GET: Flugzeug/Details/5
